@@ -1,0 +1,152 @@
+FUNÇÕES DE AGREGAÇÃO SQL - CONTEÚDO DA AULA
+Professor: Márcio Bergamin
+Vídeo: https://youtu.be/P-KhwgA8Ab4
+
+==================================================
+1. RESUMO DA VIDEOAULA
+==================================================
+
+O vídeo Funções de Agregação SQL (http://www.youtube.com/watch?v=P-KhwgA8Ab4), publicado por Márcio Bergamin, ensina como realizar cálculos e gerar relatórios em bancos de dados utilizando funções de agregação em conjunto com o comando SELECT, além de apresentar os comandos GROUP BY e HAVING e explicar a atividade prática proposta.
+
+1. Conceito e Utilidade das Funções de Agregação
+
+Definição e Uso: As funções de agregação são usadas sempre junto com o comando SELECT para efetuar cálculos e gerar relatórios gerenciais, sendo essenciais para administradores na tomada de decisões [00:09].
+
+Diferença de Perfil: Enquanto o usuário final realiza filtragens simples (como buscar produtos por faixa de preço ou menor valor no Mercado Livre), o administrador utiliza funções de agregação para consolidar dados de vendas, comissões, controle de estoque e desempenho de funcionários [00:50].
+
+Principais Funções:
+
+COUNT: Conta a quantidade de linhas ou registros na tabela [03:03]. É a única função que aceita o asterisco (*) para fazer a contagem geral; as demais exigem a especificação de um campo [09:30].
+
+SUM: Soma valores numéricos de uma coluna ou expressão [03:45].
+
+AVG: Calcula a média aritmética dos valores [04:06].
+
+MAX: Retorna o maior valor encontrado [04:32].
+
+MIN: Retorna o menor valor encontrado [04:32].
+
+Campos Recomendados: Geralmente são aplicadas em colunas numéricas (DECIMAL, FLOAT, INT, BIGINT) [10:31].
+
+2. Exemplos Práticos no Banco de Dados
+
+O professor cria uma tabela chamada vendas contendo colunas para ID, vendedor, produto, quantidade e preço unitário (sem coluna de preço total, propositalmente para demonstrar cálculos dentro das funções) e insere 6 registros divididos entre os vendedores Ana, Bruno e Carlos [05:32].
+
+Situação 1 — Estatísticas Gerais da Loja:
+
+Uso combinado de COUNT(*), SUM(quantidade * preco_unitario), AVG(preco_unitario), MAX(preco_unitario) e MIN(preco_unitario) sem agrupamento, exibindo o panorama geral das 6 vendas (faturamento total de R$ 11.620, maior preço de R$ 3.500 e menor preço de R$ 140) [06:34].
+
+Uso de Apelidos (AS): O professor orienta a nomear as colunas de resultado com AS sem utilizar espaços, pontos ou traços (preferindo palavras juntas ou underline) [07:12].
+
+Arredondamento (ROUND): Em uma retomada na explicação, demonstra como envolver a função AVG com ROUND(AVG(preco_unitario), 2) para limitar o resultado médio a duas casas decimais [19:19].
+
+Situação 2 — Agrupamento com GROUP BY e Ordenação (ORDER BY):
+
+O GROUP BY serve para agrupar resultados por categorias (como por vendedor ou produto) e é usado exclusivamente com funções de agregação [04:46].
+
+Ao selecionar o vendedor, COUNT(*) e SUM(quantidade * preco_unitario) com GROUP BY vendedor, o banco consolida o total de transações e o faturamento individual de cada funcionário (Ana com R$ 7.750, Bruno com R$ 1.950 e Carlos com R$ 1.920) [10:56].
+
+Também mostra a combinação com ORDER BY ... DESC para ordenar os resultados de forma decrescente [12:08].
+
+Situação 3 — Filtragem Simples com WHERE:
+
+Para descobrir o faturamento total apenas do produto "notebook", utiliza-se a cláusula WHERE produto = 'notebook' antes da agregação, filtrando os registros específicos antes de somar [13:26].
+
+Situação 4 — Filtragem de Dados Agregados com HAVING:
+
+A cláusula WHERE não funciona diretamente sobre resultados de funções de agregação já agrupados [15:51].
+
+Para filtrar apenas os vendedores que faturaram mais de R$ 2.000 após o GROUP BY vendedor, utiliza-se o HAVING SUM(quantidade * preco_unitario) > 2000 [16:39]. O HAVING atua como o WHERE voltado especificamente para resultados agregados [17:32].
+
+3. Exercício Prático e Orientações de Entrega
+
+Cenário do Exercício: Análise de vendas de um e-commerce com uma tabela contendo id_pedido, cliente, categoria, valor, quantidade, status (concluído ou cancelado) e data_venda [20:43].
+
+O que deve ser feito: O aluno precisa resolver 6 questões práticas aplicando COUNT, SUM, AVG, MAX, MIN, filtrando pedidos concluídos com WHERE, agrupando por categoria com GROUP BY, filtrando clientes que gastaram mais de R$ 3.000 com HAVING e calculando a diferença entre o pedido mais caro e o mais barato (MAX - MIN) por categoria como desafio [21:26].
+
+Entrega: Os alunos devem entregar tanto o código reproduzido durante a aula quanto a resolução dos 6 problemas do exercício (com prazo estendido até a semana seguinte, caso não consigam finalizar no mesmo dia) [22:38].
+
+==================================================
+2. CÓDIGO DA AULA
+==================================================
+
+/*As funções de agregação no MySQL executam cálculos
+em um conjunto de linhas e retornam um único valor como resultado
+
+As mais utilizadas são:
+
+COUNT(): Conta a quantidade de linhas ou registros.
+
+SUM(): Soma os valores de uma coluna numérica.
+
+AVG(): Calcula a média aritmética de uma coluna numérica.
+
+MAX(): Retorna o maior valor.
+
+MIN(): Retorna o menor valor.
+
+Elas são frequentemente usadas junto com a cláusula GROUP BY para agrupar
+resultados por categorias*/
+
+CREATE DATABASE IF NOT EXISTS vendas_db3;
+USE vendas_db3;
+
+-- Criar a tabela de vendas
+CREATE TABLE vendas (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    vendedor VARCHAR(50),
+    produto VARCHAR(50),
+    quantidade INT,
+    preco_unitario DECIMAL(10,2)
+);
+
+-- Inserindo dados de exemplo
+INSERT INTO vendas (vendedor, produto, quantidade, preco_unitario) VALUES
+('Ana', 'Notebook', 2, 3500.00),
+('Ana', 'Mouse', 5, 150.00),
+('Bruno', 'Teclado', 3, 250.00),
+('Bruno', 'Monitor', 1, 1200.00),
+('Carlos', 'Mouse', 10, 140.00),
+('Carlos', 'Teclado', 2, 260.00);
+
+==================================================
+3. EXERCÍCIO
+==================================================
+
+Cenário: Análise de Vendas de um E-commerce
+Você recebeu acesso à tabela vendas, que registra os pedidos concluídos e cancelados de uma loja de eletrônicos nos últimos meses.
+
+Código da tabela
+
+CREATE TABLE vendas (
+    id_pedido INT PRIMARY KEY,
+    cliente VARCHAR(50),
+    categoria VARCHAR(30),
+    valor DECIMAL(10, 2),
+    quantidade INT,
+    status VARCHAR(20),
+    data_venda DATE
+);
+INSERT INTO vendas VALUES
+(1, 'Ana Silva', 'Smartphones', 2500.00, 1, 'Concluido', '2026-01-10'),
+(2, 'Carlos Souza', 'Acessórios', 150.00, 3, 'Concluído', '2026-01-12'),
+(3, 'Ana Silva', 'Notebooks', 4800.00, 1, 'Concluído', '2026-01-15'),
+(4, 'Beatriz Lima', 'Smartphones', 3200.00, 1, 'Cancelado', '2026-01-18'),
+(5, 'João Pedro', 'Acessórios', 80.00, 2, 'Concluído', '2026-02-02'),
+(6, 'Carlos Souza', 'Notebooks', 5100.00, 1, 'Concluído', '2026-02-05'),
+(7, 'Mariana Costa', 'Smartphones', 2900.00, 2, 'Concluído', '2026-02-10'),
+(8, 'João Pedro', 'Monitores', 1200.00, 1, 'Concluído', '2026-02-14'),
+(9, 'Beatriz Lima', 'Acessórios', 220.00, 4, 'Concluído', '2026-02-20'),
+(10, 'Ana Silva', 'Monitores', 1350.00, 1, 'Cancelado', '2026-02-25');
+
+Questões Práticas
+Escreva uma consulta SQL para responder a cada uma das perguntas abaixo (considere apenas pedidos com status 'Concluído', exceto quando indicado o contrário):
+
+1. Contagem simples (COUNT): Quantos pedidos foram realizados no total (incluindo os cancelados)?
+2. Faturamento e Ticket Médio (SUM e AVG): Qual é o faturamento total da loja e o valor médio por pedido concluído?
+3. Extremos (MIN e MAX): Qual foi o menor e o maior valor de um único pedido concluído?
+4. Agrupamento por categoria (GROUP BY): Qual é o faturamento total e a quantidade total de itens vendidos para cada categoria de produto? Ordene do maior faturamento para o menor.
+5. Filtrando grupos (HAVING): Quais clientes gastaram mais de R$ 3.000,00 no total em compras concluídas? Exiba o nome do cliente e o total gasto.
+6. Desafio Bônus (Múltiplas métricas): Para cada categoria, exiba o total de pedidos concluídos, o ticket médio e a diferença entre o pedido mais caro e o mais barato daquela categoria.
+
+A resolução está no arquivo funcoes_agregacao.sql.
