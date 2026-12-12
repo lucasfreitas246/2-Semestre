@@ -1,0 +1,35 @@
+	<!DOCTYPE html>
+<!-- Define o documento como HTML5 e indica o idioma principal da página -->
+<html lang="pt-br">
+  <head>
+    <!-- Garante o suporte a caracteres especiais e acentuação (UTF-8) -->
+    <meta charset="UTF-8" />
+
+    <!-- Diretiva legada para compatibilidade com o antigo Internet Explorer -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- 1 - Meta tag de responsividade: essencial para que as media queries
+         funcionem corretamente em dispositivos móveis (largura do ecrã e escala inicial) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Título apresentado no separador do navegador -->
+    <title>Responsividade</title>
+
+    <!-- Ligação à folha de estilos externa (CSS) onde são definidas as regras e media queries -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- 2 - Media query: elemento alvo para alterar estilos (ex.: cor do texto)
+         conforme a largura do ecrã no CSS -->
+    <h1>Mude a cor pelo tamanho da tela</h1>
+
+    <!-- 3 - min-width: normalmente usado na abordagem mobile-first (aplicar estilos
+         a partir de uma largura mínima). O texto sugere um teste de comportamento inverso
+         (como max-width ou sobreposição de regras no CSS) -->
+    <p>Media query funcionando ao contrário</p>
+
+    <!-- 4 - landscape: pensado para responder à orientação horizontal do ecrã
+         (ex.: @media (orientation: landscape)) -->
+    <h3>Visível em landscape</h3>
+  </body>
+</html>

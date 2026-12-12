@@ -1,0 +1,40 @@
+/* 2 - media query: por defeito (em ecrâs maiores que 500px), o <h1> fica vermelho */
+h1{
+  color: red;  
+}
+
+/* Aplica-se apenas em ecrãs (screen) com largura até 500px (abordagem desktop-first)::after
+o <h1> passa a azul devido a mesma especificidade do seletor e a ordem em cascata*/
+@media screen and (max-width: 500px) {
+    h1{
+        color: blue;
+    }
+}
+
+/* 3 - win-width: estilo base do paragrafo para ecrãs menores que 800px*/
+p {
+    background-color: red;
+    color: #000; /*Preto*/
+}
+
+/* A partir do 800px de largura (inclusive), o paragrafo muda de cor de fundo
+(tom azul-acinzentado #789) e de texto (vermelho)*/
+@media screen and (min-width: 800px) {
+    p {
+        background-color: #789;
+        color: red;
+    }
+}
+
+/* 4 - landscape: por defeito, o elemento <h3> fsica oculto do fluxo visual*/
+h3 {
+    display: none;
+}
+
+/*Quando o ecrã está em orientação horizontal (largura maior que a altura),
+o <h3> volta a ser exibido como bloco*/
+@media screen and (orientation: landscape) {
+    h3 {
+        display: block;
+    }
+}
